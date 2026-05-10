@@ -1,0 +1,57 @@
+{% extends 'main_app/base.html' %}
+
+{% block content %}
+
+<div class="mt-5">
+
+    <div class="card card-custom p-5">
+
+        <h1 class="fw-bold mb-3">
+            {{ course.title }}
+        </h1>
+
+        <p class="text-muted">
+            Ushbu kursdagi barcha o‘quvchilar
+        </p>
+
+        <hr>
+
+        <div class="row">
+
+            {% for student in students %}
+
+            <div class="col-md-6 mb-4">
+
+                <div class="student-item">
+
+                    <h5 class="fw-bold">
+                        {{ student.name }} {{ student.lastname }}
+                    </h5>
+
+                    <p class="text-muted">
+                        Age: {{ student.age }}
+                    </p>
+
+                    <a href="{% url 'student_detail' student.id %}"
+                       class="btn btn-outline-dark">
+                        Batafsil
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <a href="{% url 'index' %}"
+           class="btn btn-primary mt-3">
+            ⬅ Home
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
